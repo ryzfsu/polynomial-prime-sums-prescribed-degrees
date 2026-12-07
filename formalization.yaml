@@ -1,0 +1,86 @@
+# Repository: https://github.com/ryzfsu/polynomial-prime-sums-prescribed-degrees
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Prime sums of prescribed degrees in residue classes"
+  description: >-
+    Let M and A be arbitrary polynomials over the field with three elements, and
+    let m and n be natural numbers. Suppose M is monic, 1 ≤ m < n, and 16 ·
+    2^{ω(M)} · m² ≤ 3^{max(m − deg M, 0)}, where ω(M) is the number of distinct
+    monic irreducible factors of M. Then there exist monic irreducible polynomials
+    P and Q over the same field, of degrees m and n respectively, such that M
+    divides P + Q − A. This includes M = 1, with ω(1) = 0.
+
+    Background. Effinger and Hayes treat additive problems over polynomial
+    rings. For the degrees n-1 and n, Bender and Pollack (arXiv:0912.1702,
+    Theorem 1.1) count representations of individual monic targets when the odd
+    field size grows. Pollack (IJNT 2011, Theorems 1.1-1.2) bounds the
+    exceptional set for sums of two primes of the same degree with fixed nonzero
+    scalars. This work fixes the field with three elements, allows any
+    prescribed degrees m < n, and finds a representation in every residue class
+    modulo M under the explicit width condition. The character-sum input is the
+    known square-root bound for Hayes characters (Weil, as observed by Rhin),
+    used here in the form proved elementarily in the companion paper
+    (doi:10.5281/zenodo.24936052).
+  authors: ["Ruiyi Zhang"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Ruiyi Zhang"]
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11T55", "11P32"]
+
+sources:
+  - title: "Prime sums of prescribed degrees in residue classes"
+    authors: ["Ruiyi Zhang"]
+    type: "paper"
+    id: "https://doi.org/10.5281/zenodo.24946179"
+    license: "CC-BY-4.0"
+    location: "https://zenodo.org/records/24946180"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: "The paper is published on Zenodo; this package formalizes its Theorem 1.1."
+
+related_formalizations:
+  - id: "https://github.com/ryzfsu/hayes-characters-square-root-bound"
+    relationship: "builds-on"
+    note: "Bundled subset of the Hayes character moment bound (An elementary proof of a square-root bound for Hayes characters, https://doi.org/10.5281/zenodo.24936052)."
+
+status:
+  scope: >-
+    PrescribedPrimeSums.prime_sums_in_residue_class proves Theorem 1.1.
+    The independent Challenge contains one deliberate theorem placeholder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "PrescribedPrimeSums.prime_sums_in_residue_class"
+      file: "PrescribedPrimeSums/PrescribedDegreePrimeSums.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Codex"
+      tool_setup: >-
+        Codex assisted with the Lean formalization and its correspondence
+        with the manuscript.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Codex (OpenAI, GPT-6.2 Astra), Antigravity (Google, Gemini 4) and
+    Claude Code (Anthropic, Claude Opus 5.5) independently checked the
+    manuscript and its correspondence with the Lean proof in two blind
+    rounds before the declaration and module renames.
+
+alignment:
+  namespace: "PrescribedPrimeSums"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "PrescribedPrimeSums.prime_sums_in_residue_class"
+      module: "Solution"
+      status: "proved"
