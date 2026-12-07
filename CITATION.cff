@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the following manuscript when using this formalization."
+type: software
+title: "Prime sums of prescribed degrees in residue classes"
+authors:
+  - family-names: Zhang
+    given-names: Ruiyi
+preferred-citation:
+  type: manuscript
+  title: "Prime sums of prescribed degrees in residue classes"
+  authors:
+    - family-names: Zhang
+      given-names: Ruiyi
+  year: 2026

@@ -1,0 +1,246 @@
+\documentclass[11pt]{amsart}
+\usepackage{fullpage}
+\usepackage{amssymb,mathtools,array}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Prime sums of prescribed degrees in residue classes},pdfauthor={Ruiyi Zhang}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\Pj}{\mathcal P}
+\newcommand{\decl}[1]{\textup{\small(\nolinkurl{#1})}}
+\newcommand{\tsub}{\mathbin{\dot-}}
+\begin{document}
+\title[Prime sums of prescribed degrees in residue classes]{Prime sums of prescribed degrees in residue classes}
+\author{Ruiyi Zhang}
+\address{Independent Researcher, Columbia, Maryland, USA}
+\email{ryzfsu@gmail.com}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 11T55, 11P32}
+\keywords{polynomial Goldbach problem, finite fields, arithmetic progressions, Hayes characters}
+\begin{abstract}
+Let $M$ be monic over the field with three elements, with degree $d$ and $r$ distinct monic irreducible factors. Let $m<n$ be positive integers with $16\cdot 2^r m^2\le 3^{\max\{m-d,0\}}$. Then every residue class modulo $M$ contains a sum of two monic irreducible polynomials of degrees $m$ and $n$. The proof compares two counts: a character estimate shows that few unit classes contain no prime of a given degree, and the Chinese remainder theorem shows that many pairs of units have the required sum.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+We work in $\F[t]$ and ask which residue classes contain a sum of two monic irreducible polynomials of given degrees. Write $\omega(M)$ for the number of distinct monic irreducible factors of a monic polynomial $M$, with $\omega(1)=0$. For natural numbers $a,b$, put $a\tsub b=\max\{a-b,0\}$.
+
+Names in parentheses are the corresponding declarations in the Lean formalization.
+
+\begin{theorem}\label{th:main}
+Let $M,A\in\F[t]$ and let $m,n$ be natural numbers. Suppose that $M$ is monic, $1\le m<n$, and
+\begin{equation}\label{eq:width}
+  16\cdot 2^{\omega(M)}m^2\le 3^{m\tsub\deg M}.
+\end{equation}
+There are monic irreducible polynomials $P,Q\in\F[t]$ of degrees $m,n$, respectively, such that $M\mid(P+Q-A)$.
+\end{theorem}
+
+The target $A$ may be any representative of its class, including zero, and $M=1$ is allowed. Since $m<n$, the polynomial $P+Q$ is monic of degree $n$. For $d=\deg M\le m$, each class modulo $M$ has $3^{m-d}$ monic representatives of degree $m$, since their quotients on division by $M$ are the monic polynomials of degree $m-d$. Thus the right side of \eqref{eq:width} is the number of these representatives, and the larger degree $n$ does not enter \eqref{eq:width}.
+
+Effinger and Hayes \cite{EH} treat additive problems over polynomial rings. For the prescribed degrees $n-1,n$, Bender and Pollack \cite[Theorem~1.1]{BP} study representations of individual monic targets when the odd field size grows with $n$. Pollack \cite[Theorems~1.1--1.2]{P} studies the exceptional set for sums of two monic primes of the same degree, each multiplied by a fixed nonzero scalar. Here the field has three elements, both summands are monic, and the target varies through one class modulo $M$.
+
+The proof compares two counts. For each of the two degrees, a character-sum estimate and Parseval's identity show that only a few unit classes modulo $M$ contain no prime of that degree. The Chinese remainder theorem counts the pairs of unit classes whose sum is the class of $A$. A class missed at either degree spoils at most one such pair, and under \eqref{eq:width} there are more pairs than missed classes. Any pair that is left gives the two primes.
+
+\section{The character estimate}\label{sec:chars}
+
+Fix a monic $M$, and put $R=\F[t]/(M)$, $G=R^\times$ and $d=\deg M$. Write $\bar F$ for the image of $F\in\F[t]$ in $R$. A character of $G$ is a homomorphism $G\to\mathbb C^\times$. For such a character $\chi$ we set $\chi(F)=\chi(\bar F)$ if $\bar F\in G$, and $\chi(F)=0$ otherwise. Let $\Pj_j$ denote the set of monic irreducible polynomials of degree $j$.
+
+The estimate we need is the case $\ell=0$ of a more general character-sum bound, which also treats characters that depend on the top coefficients after the leading one. For a natural number $\ell$, let $T_\ell$ be the multiplicative group of polynomials over $\F$ with constant coefficient one, taken modulo $x^{\ell+1}$. If $F$ is monic, write $F^*(x)=x^{\deg F}F(1/x)$. For a character $\psi$ of $G\times T_\ell$, define
+\[
+ w_\psi(F)=
+ \begin{cases}
+ \psi(\bar F,F^*\bmod x^{\ell+1}) & \text{if }\bar F\in G,\\
+ 0 & \text{otherwise}
+ \end{cases}
+\]
+on monic polynomials. For $\ell=0$ the group $T_0$ is trivial.
+
+\begin{lemma}\label{th:moment}
+For every monic $M$, every $\ell\ge0$ and every nonprincipal character $\psi$ of $G\times T_\ell$, there is a list $\alpha_1,\ldots,\alpha_s$ of complex numbers such that
+\begin{gather}
+ s\le(d+\ell)\tsub1,\qquad |\alpha_i|\le\sqrt3,\label{eq:radius}\\
+ [z^k]\prod_{i=1}^{s}(1-\alpha_i z)
+     =\sum_{\substack{F\ \mathrm{monic}\\\deg F=k}}w_\psi(F)
+          \qquad(k\ge0).\label{eq:poly}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+This is \cite[Theorem~1.1]{Zhang} \decl{HayesCharacters.weilHayes_moment_bound}.
+\end{proof}
+
+The projection $G\times T_0\to G$ has the section $u\mapsto(u,1)$. A nonprincipal $\chi$ therefore pulls back to a nonprincipal $\psi$, and $w_\psi(F)=\chi(F)$ on monic polynomials.
+
+\begin{lemma}\label{lem:char}
+For every $j\ge1$ and every nonprincipal character $\chi$ of $G$,
+\begin{equation}\label{eq:prime}
+ \left|j\sum_{P\in\Pj_j}\chi(P)\right|\le(d+2)3^{j/2}
+\end{equation}
+\hfill\decl{HayesCharacters.MomentBounds.weighted_fullBoxPrime_bound_le}.
+\end{lemma}
+
+\begin{proof}
+Let $\alpha_1,\ldots,\alpha_s$ be the list from Lemma~\ref{th:moment} for the pullback of $\chi$. Unique factorization and \eqref{eq:poly} give the formal identity
+\[
+ \prod_{i=1}^{s}(1-\alpha_i z)
+ =\prod_{P\ \mathrm{monic\ irreducible}} (1-\chi(P)z^{\deg P})^{-1}.
+\]
+Both sides have constant term one. Taking the logarithmic derivative, multiplying by $z$ and comparing the coefficients of $z^j$ gives
+\begin{equation}\label{eq:log}
+ -\sum_{i=1}^{s}\alpha_i^j
+ =\sum_{h\mid j} h\sum_{P\in\Pj_h}\chi(P)^{j/h}
+\end{equation}
+\decl{HayesCharacters.MomentBounds.fullBox_log_derivative}. The left side has absolute value at most $d3^{j/2}$ by \eqref{eq:radius}.
+
+With weight one on every monic polynomial, the generating series is $(1-3z)^{-1}$. Multiplying its logarithmic derivative by $z$ gives
+\begin{equation}\label{eq:total}
+ \sum_{h\mid j}h|\Pj_h|=3^j\qquad(j\ge1)
+\end{equation}
+\decl{HayesCharacters.ArithmeticEuler.primePowerCoeff_one}. In particular $h|\Pj_h|\le3^h$ for $h\ge1$. Since $G$ is finite, $|\chi(P)|\le1$. Every proper divisor of $j$ is at most $\lfloor j/2\rfloor$. Thus the terms with $h<j$ in \eqref{eq:log} contribute in absolute value at most
+\begin{equation}\label{eq:tail}
+ \sum_{1\le h\le\lfloor j/2\rfloor}3^h\le 2\cdot3^{j/2}.
+\end{equation}
+Removing these terms and taking absolute values gives \eqref{eq:prime}.
+\end{proof}
+
+\section{Unit classes missed by primes}\label{sec:holes}
+
+Put $H=|G|$. For $u\in G$ and $j>d$, set
+\[
+ C_j(u)=|\{P\in\Pj_j:\bar P=u\}|,\qquad
+ Z_j=\{u\in G:C_j(u)=0\}.
+\]
+Every $P\in\Pj_j$ is coprime to $M$, since an irreducible divisor of $M$ has degree at most $d$. Hence every prime of degree $j$ is counted in some $C_j(u)$ \decl{PrescribedPrimeSums.ResidueClasses.prime_mod_isUnit}.
+
+\begin{lemma}\label{lem:mass}
+For $j\ge1$ the total degree of the monic irreducibles of degree $j$ satisfies $j|\Pj_j|\ge 3^j/2$ \decl{PrescribedPrimeSums.ArithmeticEuler.half_pow_le_degree_mul_primes_card}.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:total} and \eqref{eq:tail},
+\[
+ j|\Pj_j|\ge 3^j-2\cdot3^{j/2}.
+\]
+For $j\ge4$ we have $3^{j/2}\ge4$, which gives the lemma. At $j=1,2,3$, identity \eqref{eq:total} gives $j|\Pj_j|=3,6,24$, respectively.
+\end{proof}
+
+\begin{lemma}\label{lem:holes}
+For every $j>d$, the number of unit classes missed by primes of degree $j$ satisfies
+\begin{equation}\label{eq:holes}
+ |Z_j|\le \frac{4H^2(d+2)^2}{3^j}
+\end{equation}
+\hfill\decl{PrescribedPrimeSums.ResidueClasses.finite_holes_fraction}.
+\end{lemma}
+
+\begin{proof}
+Set $f(u)=jC_j(u)$ and take its Fourier transform on the multiplicative group $G$ with the convention
+\[
+ \widehat f(\chi)=\sum_{u\in G}f(u)\chi(u).
+\]
+Grouping primes by their classes gives
+\[
+ \widehat f(1)=j|\Pj_j|,\qquad
+ \widehat f(\chi)=j\sum_{P\in\Pj_j}\chi(P)
+\]
+\decl{PrescribedPrimeSums.ResidueClasses.finite_prime_mass}, \decl{PrescribedPrimeSums.ResidueClasses.finite_prime_transform}. The mean $\mu=\widehat f(1)/H$ is at least $3^j/(2H)$ by Lemma~\ref{lem:mass}.
+
+By character orthogonality,
+\begin{equation}\label{eq:parseval}
+ \sum_{u\in G}|f(u)-\mu|^2
+ =\frac1H\sum_{\chi\ne1}|\widehat f(\chi)|^2
+\end{equation}
+\decl{PrescribedPrimeSums.ResidueClasses.centered_character_parseval}. Each term from $Z_j$ on the left equals $\mu^2$, and there are $H-1$ nonprincipal characters on the right, so Lemma~\ref{lem:char} gives
+\[
+ |Z_j|\left(\frac{3^j}{2H}\right)^2
+ \le |Z_j|\mu^2
+ \le(d+2)^2 3^j.
+\]
+Rearranging gives \eqref{eq:holes}.
+\end{proof}
+
+\section{Pairs of units}\label{sec:pairs}
+
+For a polynomial $A$, let
+\[
+ D_A=\{u\in G:\bar A-u\in G\}.
+\]
+Its elements correspond to the ordered pairs $(u,\bar A-u)$ of units with sum $\bar A$. Also $D_0=G$, since the negative of a unit is a unit.
+
+\begin{lemma}\label{lem:local}
+For every monic $M$ and every $A$ one has
+\begin{equation}\label{eq:local}
+ H\le 2^{\omega(M)}|D_A|,
+ \qquad H\le3^d
+\end{equation}
+\hfill\decl{PrescribedPrimeSums.ResidueClasses.polynomial_crt_unit_split_count_explicit}, \decl{PrescribedPrimeSums.ResidueClasses.residue_card}.
+\end{lemma}
+
+\begin{proof}
+Write $M=\prod_{i=1}^{r}\pi_i^{e_i}$, with distinct monic irreducibles $\pi_i$ and $e_i\ge1$. Put $q_i=3^{\deg\pi_i}$. An element modulo $\pi_i^{e_i}$ is a unit precisely when its reduction modulo $\pi_i$ is nonzero. Each element modulo $\pi_i$ has $q_i^{e_i-1}$ lifts. Hence the number of residues $u$ modulo $\pi_i^{e_i}$ such that $u$ and $A-u$ are both units is
+\begin{equation}\label{eq:localfactor}
+ q_i^{e_i-1}
+ \begin{cases}
+   q_i-1 &\text{if }\pi_i\mid A,\\
+   q_i-2 &\text{if }\pi_i\nmid A.
+ \end{cases}
+\end{equation}
+Indeed, the forbidden residues modulo $\pi_i$ are $0$ and $A\bmod\pi_i$. They coincide precisely when $\pi_i\mid A$.
+
+By the Chinese remainder theorem, $|D_A|$ is the product of \eqref{eq:localfactor} over $i$. At $A=0$ the same product gives
+\[
+ H=\prod_{i=1}^{r}q_i^{e_i-1}(q_i-1).
+\]
+Since $q_i\ge3$, we have $q_i-1\le2(q_i-2)$. Comparing each pair of factors proves the first bound in \eqref{eq:local}. For $M=1$, both products are empty and have value one. Finally, $G$ injects into $R$, whose $3^d$ elements are the remainders modulo $M$. This proves the second bound.
+\end{proof}
+
+\section{Proof of the theorem}\label{sec:proof}
+
+Assume the hypotheses of Theorem~\ref{th:main} and put $r=\omega(M)$. Both prescribed degrees exceed $d+2$. Indeed, if $m\le d+2$, the right side of \eqref{eq:width} is at most $9$. Its left side is at least $16$ because $m\ge1$. Hence
+\begin{equation}\label{eq:gap}
+ d+2<m<n.
+\end{equation}
+In particular $3^{m\tsub d}=3^{m-d}$. Set $W=3^{m-d}$.
+
+\begin{lemma}\label{lem:budget}
+Under \eqref{eq:width}, the missed unit classes at the two degrees satisfy $|Z_m|+|Z_n|<|D_A|$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:local}, $HW\le3^m$. Since $n\ge m+1$, we also have $3HW\le3^n$. Lemma~\ref{lem:holes} gives
+\begin{align*}
+ |Z_m|+|Z_n|
+ &\le 4H^2(d+2)^2\bigl(3^{-m}+3^{-n}\bigr)\\
+ &\le \left(4+\frac43\right)(d+2)^2\frac H W\\
+ &<16m^2\frac H W .
+\end{align*}
+The last inequality follows from \eqref{eq:gap} and $H>0$. By \eqref{eq:width} and \eqref{eq:local},
+\[
+ 16m^2\frac H W\le\frac H{2^r}\le|D_A|.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The map $u\mapsto\bar A-u$ sends $D_A$ into $G$ and is injective. Hence at most $|Z_m|$ elements of $D_A$ lie in $Z_m$, and at most $|Z_n|$ of them are sent into $Z_n$. Since $|Z_m|+|Z_n|<|D_A|$ by Lemma~\ref{lem:budget}, there is $u\in D_A$ such that $u\notin Z_m$ and $\bar A-u\notin Z_n$ \decl{PrescribedPrimeSums.ResidueClasses.pair_of_few_holes}.
+
+Choose $P\in\Pj_m$ with $\bar P=u$, and $Q\in\Pj_n$ with $\bar Q=\bar A-u$. Then $\overline{P+Q-A}=0$ in $R$, so $M\mid(P+Q-A)$, as required \decl{PrescribedPrimeSums.prime_sums_in_residue_class}.
+\end{proof}
+
+\section*{Use of AI tools}
+The author selected the theorem. Codex (OpenAI, GPT-6.2 Astra and GPT-6.2 Sol) contributed to the Lean formalization. Codex (OpenAI, GPT-6.2 Astra) drafted the manuscript and compared Theorem~\ref{th:main} with its formal statement. Antigravity (Google, Gemini 4 Neon), Claude Code (Anthropic, Claude Opus 5.5) and Codex (OpenAI, GPT-6.2 Astra) provided independent blind reviews. Claude Code (Anthropic, Claude Opus 5.5) edited the prose. The author checked every step of the proof and every reference, and takes full responsibility for the content of the paper.
+
+\section*{Statements and declarations}
+{\raggedright
+\textbf{Competing interests.} The author has no competing interests.\par
+\textbf{Funding.} No funding was received for this work.\par
+\textbf{Data availability.} The Lean~4 formalization of Theorem~\ref{th:main} is available at \url{https://github.com/ryzfsu/polynomial-prime-sums-prescribed-degrees}. The axioms of the main declaration are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.\par}
+
+\begin{thebibliography}{9}
+\bibitem{BP} A.~O. Bender and P.~Pollack, \emph{On quantitative analogues of the Goldbach and twin prime conjectures over $\mathbb F_q[t]$}, preprint (2009), arXiv:0912.1702.
+\bibitem{EH} G.~W. Effinger and D.~R. Hayes, \emph{Additive number theory of polynomials over a finite field}, Oxford Mathematical Monographs, The Clarendon Press, Oxford University Press, New York, 1991, \url{https://doi.org/10.1093/oso/9780198535836.001.0001}. MR1143282
+\bibitem{P} P.~Pollack, \emph{The exceptional set in the polynomial Goldbach problem}, Int. J. Number Theory \textbf{7} (2011), no.~3, 579--591, \url{https://doi.org/10.1142/S1793042111004423}. MR2805568
+\bibitem{Zhang} R.~Zhang, \emph{An elementary proof of a square-root bound for Hayes characters}, preprint (2026), doi:\href{https://doi.org/10.5281/zenodo.24936052}{10.5281/zenodo.24936052}.
+\end{thebibliography}
+\end{document}
