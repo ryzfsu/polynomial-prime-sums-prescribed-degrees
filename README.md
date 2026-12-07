@@ -2,7 +2,7 @@
 
 Ruiyi Zhang
 
-DOI: Pending Zenodo reservation.
+DOI: [10.5281/zenodo.24946179](https://doi.org/10.5281/zenodo.24946179)
 
 Over the field with three elements, every sufficiently wide polynomial residue class contains a sum of two monic primes of prescribed distinct degrees. The proof bounds the unit classes missed by primes in each degree and counts pairs of units with a prescribed sum. The theorem has been checked in Lean 4.
 
@@ -33,14 +33,17 @@ The package includes the formalized character bound from R. Zhang, *An elementar
 
 ## Citation
 
-Ruiyi Zhang, *Prime sums of prescribed degrees in residue classes*, 2026.
+Ruiyi Zhang, *Prime sums of prescribed degrees in residue classes*, 2026. Preprint, Zenodo. https://doi.org/10.5281/zenodo.24946179
 
 ```bibtex
 @misc{zhang2026prescribed,
   author = {Zhang, Ruiyi},
   title = {Prime sums of prescribed degrees in residue classes},
   year = {2026},
-  url = {https://github.com/ryzfsu/polynomial-prime-sums-prescribed-degrees}
+  publisher = {Zenodo},
+  note = {Preprint},
+  doi = {10.5281/zenodo.24946179},
+  url = {https://doi.org/10.5281/zenodo.24946179}
 }
 ```
 

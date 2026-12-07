@@ -35,9 +35,12 @@ sources:
   - title: "Prime sums of prescribed degrees in residue classes"
     authors: ["Ruiyi Zhang"]
     type: "paper"
+    id: "https://doi.org/10.5281/zenodo.24946179"
     license: "CC-BY-4.0"
+    location: "https://zenodo.org/records/24946180"
     relationship: "formalizes"
     author_endorsement: "participated"
+    note: "The paper is published on Zenodo; this package formalizes its Theorem 1.1."
 
 related_formalizations:
   - id: "https://github.com/ryzfsu/hayes-characters-square-root-bound"

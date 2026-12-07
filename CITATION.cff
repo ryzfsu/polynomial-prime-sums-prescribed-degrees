@@ -5,6 +5,9 @@ title: "Prime sums of prescribed degrees in residue classes"
 authors:
   - family-names: Zhang
     given-names: Ruiyi
+doi: 10.5281/zenodo.24946179
+url: "https://doi.org/10.5281/zenodo.24946179"
+repository-code: "https://github.com/ryzfsu/polynomial-prime-sums-prescribed-degrees"
 preferred-citation:
   type: manuscript
   title: "Prime sums of prescribed degrees in residue classes"
@@ -12,3 +15,7 @@ preferred-citation:
     - family-names: Zhang
       given-names: Ruiyi
   year: 2026
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.24946179
+  url: "https://doi.org/10.5281/zenodo.24946179"
