@@ -2,7 +2,10 @@
 
 Ruiyi Zhang
 
-DOI: [10.5281/zenodo.24946179](https://doi.org/10.5281/zenodo.24946179)
+DOI: [10.5281/zenodo.24946179](https://doi.org/10.5281/zenodo.24946179)  
+Lean (Palomar): [PALOMAR-2026-12-08-000020](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000020), verified at commit
+[`09462218802639a6a8bcb5cbbfec707f709f95c8`](https://github.com/ryzfsu/polynomial-prime-sums-prescribed-degrees/tree/09462218802639a6a8bcb5cbbfec707f709f95c8) of the `palomar` branch
+(its Lean files are identical to [`lean/`](lean/) on `main`)
 
 Over the field with three elements, every sufficiently wide polynomial residue class contains a sum of two monic primes of prescribed distinct degrees. The proof bounds the unit classes missed by primes in each degree and counts pairs of units with a prescribed sum. The theorem has been checked in Lean 4.
 
@@ -26,6 +29,8 @@ The Lean declaration is `PrescribedPrimeSums.prime_sums_in_residue_class : Presc
 `Solution.lean` imports the proof, including the companion Weil–Hayes moment bound.
 
 ## Lean
+
+The Palomar registry entry [PALOMAR-2026-12-08-000020](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000020) registers commit 09462218802639a6a8bcb5cbbfec707f709f95c8 of the `palomar` branch.
 
 The [Lean package](lean/) includes the challenge statement, solution and build instructions. Theorem 1.1 is `PrescribedPrimeSums.prime_sums_in_residue_class`. Its axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
